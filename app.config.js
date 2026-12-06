@@ -210,10 +210,28 @@ module.exports = {
         },
       ],
       [
+        "expo-build-properties",
+        {
+          android: {
+            compileSdkVersion: 36,
+            targetSdkVersion: 36,
+          },
+        },
+      ],
+      [
         "react-native-google-mobile-ads",
         {
           androidAppId: process.env.ADMOB_APP_ID_ANDROID || "ca-app-pub-3940256099942544~3347511713",
           iosAppId: process.env.ADMOB_APP_ID_IOS || "ca-app-pub-3940256099942544~3347511713",
+        },
+      ],
+      // Mediation AdMob : inactifs tant que les variables d'environnement sont vides
+      ["./plugins/withAppLovin", { sdkKey: process.env.APPLOVIN_SDK_KEY }],
+      [
+        "./plugins/withMetaAudienceNetwork",
+        {
+          appId: process.env.META_APP_ID,
+          clientToken: process.env.META_CLIENT_TOKEN,
         },
       ],
       [
